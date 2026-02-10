@@ -8,13 +8,44 @@
 
 import NetworkExtension
 import Tun2socks
+//import Tun2ray
+
+let localJson = """
+{
+  "log": {
+    "loglevel": "debug"
+  },
+  "outbounds": [
+    {
+      "protocol": "vmess",
+      "settings": {
+        "vnext": [
+          {
+            "address": "192.168.19.175",
+            "port": 16823,
+            "users": [
+              {
+                "id": "b831381d-6324-4d53-ad4f-8cda48b30811",
+                "alterId": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+"""
 
 class PacketTunnelProvider: NEPacketTunnelProvider {
     var message: PacketTunnelMessage? = nil
     
     override func startTunnel(options: [String : NSObject]?, completionHandler: @escaping (Error?) -> Void) {
+        Darwin.sleep(5)
         // 启动Tun2scoks
-        if let configData = message?.configData {
+//        if let configData = message?.configData {
+        if let configData = localJson.data(using: .utf8) {
+//            Tun2rayStartTun2Ray(self, configData)
             Tun2socksStartV2Ray(self, configData)
         } else {
             completionHandler(NSError(domain: "PacketTunnel", code: -1, userInfo: ["error" : "读取不到配置"]))

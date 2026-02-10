@@ -123,10 +123,10 @@ class SUHomeContentViewModel: ObservableObject, Codable {
     }
     
     func openService(completion: ((_ error: Error?)-> Void)?) {
-        guard (self.activingEndpoint != nil) else {
-            completion?(NSError(domain: "ErrorDomain", code: -1, userInfo: ["error" : "没有激活服务节点"]))
-            return
-        }
+//        guard (self.activingEndpoint != nil) else {
+//            completion?(NSError(domain: "ErrorDomain", code: -1, userInfo: ["error" : "没有激活服务节点"]))
+//            return
+//        }
         
         let configData = try? JSONEncoder().encode(self.v2rayConfig)
         guard configData != nil else {
@@ -155,8 +155,15 @@ class SUHomeContentViewModel: ObservableObject, Codable {
         var vnext = Outbound.VMess.Item()
         vnext.address = self.activingEndpoint?.info[VmessEndpoint.InfoKey.address.stringValue] as! String
         vnext.users[0].id = self.activingEndpoint?.info[VmessEndpoint.InfoKey.uuid.stringValue] as! String
-        vnext.users[0].alterId = (self.activingEndpoint?.info[VmessEndpoint.InfoKey.aid.stringValue] as! NSString).integerValue
-        vnext.port = (self.activingEndpoint?.info[VmessEndpoint.InfoKey.port.stringValue] as! NSString).integerValue
+        if let v = self.activingEndpoint?.info[VmessEndpoint.InfoKey.aid.stringValue] as? NSString {
+            vnext.users[0].alterId = v.integerValue
+        }
+        
+//         = (self.activingEndpoint?.info[VmessEndpoint.InfoKey.aid.stringValue] as! NSString).integerValue
+        if let port = self.activingEndpoint?.info[VmessEndpoint.InfoKey.port.stringValue] as? NSString {
+            vnext.port = port.integerValue
+        }
+        
         self.v2rayConfig.outbounds?[0].settingVMess?.vnext = [vnext]
     }
 }
@@ -201,10 +208,10 @@ class HomeContentViewModel: NSObject, Codable {
     }
     
     func openService(completion: ((_ error: Error?)-> Void)?) {
-        guard (self.activingEndpoint != nil) else {
-            completion?(NSError(domain: "ErrorDomain", code: -1, userInfo: ["error" : "没有激活服务节点"]))
-            return
-        }
+//        guard (self.activingEndpoint != nil) else {
+//            completion?(NSError(domain: "ErrorDomain", code: -1, userInfo: ["error" : "没有激活服务节点"]))
+//            return
+//        }
         
         let configData = try? JSONEncoder().encode(self.v2rayConfig)
         guard configData != nil else {

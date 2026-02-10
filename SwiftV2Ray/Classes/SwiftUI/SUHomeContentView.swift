@@ -77,7 +77,7 @@ struct SubscribeRow: View {
                     }
                     else {
                         TextField("请输入Vmess订阅地址", text: $address, onCommit: {
-                            let url = URL.init(string: self.address)
+                            let url = URL.init(string: "https://cdn.jsdelivr.net/gh/bhqz/bhqz@main/ss/02/13.txt") // self.address
                             self.viewModel.requestServices(withUrl: url, completion: { error in
                                 guard error == nil else { return }
                                 self.viewModel.subscribeUrl = url
